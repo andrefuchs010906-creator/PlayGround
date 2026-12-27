@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b1a">
+  <title>Bubbleverse — Hatch your next legend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <div id="world" aria-label="A 3D floating island in Bubbleverse"></div>
+    <div class="world-vignette"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Bubbleverse home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy">bubble<span>verse</span><small>THE SKY IS YOURS</small></span>
+      </a>
+      <div class="world-pill"><i></i> CLOUD ISLAND <span class="pill-divider"></span><span class="server-dot"></span> 1,284 online</div>
+      <div class="currencies">
+        <div class="currency coin"><span class="currency-icon">✦</span><span class="currency-amount" id="coinCount">12,450</span><button class="plus" data-action="earn" aria-label="Get coins">+</button></div>
+        <div class="currency gem"><span class="currency-icon">◆</span><span class="currency-amount" id="gemCount">240</span><button class="plus" data-action="gems" aria-label="Get gems">+</button></div>
+        <button class="avatar" aria-label="Player profile"><span>✦</span></button>
+      </div>
+    </header>
+
+    <nav class="sidebar" aria-label="Main navigation">
+      <button class="nav-item active" data-view="island"><span class="nav-icon">⌂</span><span>Island</span></button>
+      <button class="nav-item" data-view="pets"><span class="nav-icon">◈</span><span>My pets</span><b class="nav-count" id="petCount">3</b></button>
+      <button class="nav-item" data-view="worlds"><span class="nav-icon">◎</span><span>Worlds</span></button>
+      <div class="nav-separator"></div>
+      <button class="nav-item" data-view="shop"><span class="nav-icon">▧</span><span>Upgrades</span></button>
+      <button class="nav-item" data-view="index"><span class="nav-icon">▤</span><span>Pet index</span></button>
+      <div class="sidebar-spacer"></div>
+      <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+      <div class="sidebar-bottom"><span class="online-dot"></span><span>All systems go</span></div>
+    </nav>
+
+    <section class="welcome-card glass">
+      <div class="eyebrow"><span class="sparkle">✧</span> YOUR ADVENTURE STARTS HERE</div>
+      <h1>Big dreams.<br><span>Bigger bubbles.</span></h1>
+      <p>Hatch a little wonder. Find your next favorite.</p>
+      <div class="welcome-footer"><span class="avatar-mini">☁</span><span>Welcome back, <b>Skywalker</b></span><span class="level-tag">LVL 12</span></div>
+    </section>
+
+    <div class="island-label"><span class="label-line"></span><span>01 — CLOUD ISLAND</span><span class="label-line"></span></div>
+    <div class="scene-hint"><span class="mouse-icon">⌖</span> DRAG TO EXPLORE <span class="hint-dot"></span> SCROLL TO ZOOM</div>
+
+    <aside class="right-rail">
+      <div class="event-card glass">
+        <div class="event-head"><span class="live-tag"><i></i> LIVE EVENT</span><span class="event-clock">⏱ 02:14:38</span></div>
+        <div class="event-art"><div class="event-orb orb-one"></div><div class="event-orb orb-two"></div><div class="event-orb orb-three">✦</div><span class="event-streak"></span><span class="event-streak streak-two"></span></div>
+        <div class="event-copy"><span class="event-kicker">LIMITED TIME · 04H LEFT</span><h2>Stardust<br>Surge</h2><p>Cosmic pets are 2× luckier!</p><button class="event-button" data-action="event">Explore event <span>↗</span></button></div>
+      </div>
+      <div class="quest-card glass">
+        <div class="quest-title"><span>DAILY QUESTS</span><button aria-label="More quests">···</button></div>
+        <div class="quest-row"><span class="quest-icon bubble-q">◉</span><div class="quest-info"><b>Blow 10 bubbles</b><div class="quest-progress"><span id="questBar"></span></div><small id="questText">6 / 10</small></div><span class="quest-reward">✦ 250</span></div>
+        <div class="quest-row"><span class="quest-icon egg-q">♧</span><div class="quest-info"><b>Hatch 3 eggs</b><div class="quest-progress"><span style="width:33%" id="hatchBar"></span></div><small id="hatchText">1 / 3</small></div><span class="quest-reward">✦ 500</span></div>
+        <button class="quest-claim" id="questClaim">Claim reward <span>→</span></button>
+      </div>
+    </aside>
+
+    <div class="bubble-meter glass"><span class="meter-icon">◉</span><div class="meter-info"><div><b>BUBBLE SIZE</b><span id="bubblePct">68%</span></div><div class="meter-track"><span id="bubbleBar"></span></div></div><span class="meter-bonus">+<b id="bubbleBonus">24</b> / tap</span></div>
+
+    <div class="bottom-dock glass">
+      <button class="action-tile bubble-action" id="blowButton"><span class="action-icon bubble-icon">◉<i>+</i></span><span class="action-label">BLOW BUBBLE</span><span class="action-sub">Tap to earn ✦</span><kbd>SPACE</kbd></button>
+      <div class="dock-divider"></div>
+      <div class="egg-selector"><span class="section-kicker">NOW HATCHING</span><div class="egg-current"><div class="egg-mini"><span class="mini-face">•ᴗ•</span><span class="mini-shine"></span></div><div class="egg-details"><b>Cloud Egg <span>COMMON</span></b><small>From the edge of a dream</small><div class="egg-price">✦ <strong>1,200</strong> <i>each</i></div></div><button class="egg-change" id="eggChange" aria-label="Change egg">⌄</button></div></div>
+      <div class="dock-divider"></div>
+      <div class="hatch-buttons"><button class="hatch-btn hatch-one" id="hatchOne"><span>HATCH 1</span><small>✦ 1,200</small></button><button class="hatch-btn hatch-three" id="hatchThree"><span>HATCH 3</span><small>✦ 3,600</small></button><button class="auto-button" id="autoHatch"><span class="auto-symbol">⟳</span><span>AUTO</span></button></div>
+    </div>
+
+    <div class="pet-followers" id="petFollowers" aria-label="Equipped pets"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal glass" id="modal" role="dialog" aria-modal="true"></section></div>
+    <div class="hatch-overlay" id="hatchOverlay" hidden><div class="hatch-flash"></div><div class="hatch-result" id="hatchResult"></div><button class="hatch-close" id="hatchClose">TAP TO CONTINUE <span>↗</span></button></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
